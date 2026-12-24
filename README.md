@@ -1,8 +1,8 @@
 # Fuchen HID 3 · ESP32-S3
 
-这是 [Fuchen 2.0Beta 桌面端](https://github.com/Fc100700/Fuchen-open-source/tree/Fuchen-V2.0Beta) 配套的 USB 键鼠固件源码。HID 3 是固件协议版本，桌面端目前处于 Beta 测试阶段。
+这是 [Fuchen V2.0 桌面端](https://github.com/Fc100700/Fuchen-open-source/tree/Fuchen-V2.0) 配套的 USB 键鼠固件源码。桌面端 V2.0 正式版使用 HID 3 固件协议。
 
-本仓库包含 [Arduino 固件](FuchenHID/FuchenHID.ino)、[数据块解析与定时执行](FuchenHID/player.h)、[Windows 构建脚本](build.py)和[桌面模拟器](simulator.cpp)。已编译的四段镜像位于桌面端的 [assets/firmware](https://github.com/Fc100700/Fuchen-open-source/tree/Fuchen-V2.0Beta/assets/firmware)。日常使用可在 Fuchen 的设备管理页烧录。写入前请核对板型和串口，并备份原固件。
+本仓库包含 [Arduino 固件](FuchenHID/FuchenHID.ino)、[数据块解析与定时执行](FuchenHID/player.h)、[Windows 构建脚本](build.py)和[桌面模拟器](simulator.cpp)。已编译的四段镜像位于桌面端的 [assets/firmware](https://github.com/Fc100700/Fuchen-open-source/tree/Fuchen-V2.0/assets/firmware)。日常使用可在 Fuchen 的设备管理页烧录。写入前请核对板型和串口，并备份原固件。
 
 ## 硬件与镜像
 
@@ -56,7 +56,7 @@ py -3.13 -m pip install esptool==5.7.0 esp-pylib==1.2.1
 py -3.13 -B .\build.py "C:\path\to\toolchain" ".\build\hid3"
 ```
 
-重新构建后，若要更新应用内置包，需要同步四段镜像、SHA256SUMS.txt 和 [flasher.py](https://github.com/Fc100700/Fuchen-open-source/blob/Fuchen-V2.0Beta/fuchen_app/flasher.py) 的 IMAGES 表。发布版校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。工具链和构建环境的变化可能使重新生成的镜像哈希不同。
+重新构建后，若要更新应用内置包，需要同步四段镜像、SHA256SUMS.txt 和 [flasher.py](https://github.com/Fc100700/Fuchen-open-source/blob/Fuchen-V2.0/fuchen_app/flasher.py) 的 IMAGES 表。发布版校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。工具链和构建环境的变化可能使重新生成的镜像哈希不同。
 
 桌面模拟器调用固件实际使用的 Player。以下测试只使用标准输入、标准输出和虚拟时间，不接触 USB 设备。最后一行是可选的跨仓库测试，要求相邻目录中有已安装依赖的 Fuchen 桌面端源码。
 
@@ -71,4 +71,4 @@ py -3.13 -B .\verify.py .\build\simulator.exe --desktop ..\Fuchen-open-source
 
 ## 开源许可
 
-Copyright © 2026 Fc100700。本仓库自有源码、构建和测试脚本采用 [Apache-2.0](LICENSE)，详见 [NOTICE](NOTICE)。桌面客户端独立采用 GPL-3.0-only。Arduino-ESP32、ESP-IDF、TinyUSB 和其他外部组件各自保留上游许可，分发编译镜像时请一并核对[组件说明](https://github.com/Fc100700/Fuchen-open-source/blob/Fuchen-V2.0Beta/THIRD_PARTY_NOTICES.md)。
+Copyright © 2026 Fc100700。本仓库自有源码、构建和测试脚本采用 [Apache-2.0](LICENSE)，详见 [NOTICE](NOTICE)。桌面客户端独立采用 GPL-3.0-only。Arduino-ESP32、ESP-IDF、TinyUSB 和其他外部组件各自保留上游许可，分发编译镜像时请一并核对[组件说明](https://github.com/Fc100700/Fuchen-open-source/blob/Fuchen-V2.0/THIRD_PARTY_NOTICES.md)。
