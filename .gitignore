@@ -1,0 +1,17 @@
+.idea/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.exe
+*.pdb
+*.pem
+*.key
+.env
+.env.*

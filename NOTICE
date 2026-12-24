@@ -1,0 +1,6 @@
+Fuchen HID 3
+Copyright 2026 Fc100700
+
+The original Fuchen firmware, build script and simulator are licensed under
+the Apache License, Version 2.0. External libraries and toolchains retain
+their respective licenses. See README.md for build inputs and provenance.
